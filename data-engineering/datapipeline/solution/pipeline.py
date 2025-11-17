@@ -37,7 +37,7 @@ def create_final_df(df_merged: pd.DataFrame) -> pd.DataFrame:
                              'driverId': "Race Winning driverId",
                              'fastestLapTime': "Race Fastest Lap"})
     
-    # prepare the columns for the json file
+    # prepare the columns for the json file. include year as we can use it for creating the json file
     final_df = final_df[
         [
             "Race Name",

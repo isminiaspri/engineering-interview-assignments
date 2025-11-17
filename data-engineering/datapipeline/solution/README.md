@@ -1,36 +1,58 @@
 # Solution README
 
-# Explanatory Data Analysis
+## Explanatory Data Analysis (EDA)
 
-In this `EDA.ipynb` file I have analysed both of the data sets `races.csv` and `results.csv` in order to make a final clean merge table in orer to be use in the next stage to create the Json files.
-You will see funtions to handle:
-- dtypes, null values, renaming and creating columns
-- checks for Primary keys, duplicates
-# Pipelines
+In the `EDA.ipynb` file, I analyzed both datasets (`races.csv` and `results.csv`) to prepare a clean merged table for the next stage: creating the JSON files.
 
-- In the `pipeline.py` you will find simple functions similar to what has been used in the `EDA.ipynb` file that do the following:
-1. Read the `races.csv`, `results.csv` files
-2. Clean and Transform into Datframes
-3. Make a merge for the two tables and create a final table with the columns that are going to be used in the Json file
-4. Create json files by grouping by year.
+Key steps in EDA include:
 
-# Main
-- Run the `main.py` to execute the `pipeline.py`
+- Handling datatypes, null values, renaming, and creating new columns  
+- Checking primary keys and detecting duplicates  
 
 
-## Stretch goals
+## Pipeline
 
-1. You will find some unit_test in the `unit_test.ipynb` file.
-I created two very small sample dataframes and just testest dtypes of columns, check duplicates, null values.
+The `pipeline.py` file contains reusable functions similar to the ones used in EDA. The pipeline performs the following:
 
-If this data pipeline was in a cloud environment eg GCP
+1. Reads the `races.csv` and `results.csv` files  
+2. Cleans and transforms them into DataFrames  
+3. Merges the two tables and creates a final table with columns needed for the JSON output  
+4. Writes JSON files grouped by year  
 
-I will still upload the Csv in GCP (depending on sizing)
-We will need an orchestration tool eg. Airflow for monitoring and logging 
 
-- if you work withing Azure
-you will use a container to store the csv files in.
-We need to use pyspark libraries
 
-Analytics - in Azure synapse 
-you can also do some aggregation max/sum of races per year
+## Main
+
+Run `main.py` to execute the pipeline.
+
+##  Strech goals:
+
+## Unit Tests
+
+The `unit_tests.ipynb` file contains unit tests using small sample DataFrames. Tests include:
+
+- Checking datatypes of columns  
+- Detecting null values  
+- Detecting duplicates  
+
+This ensures that the pipeline functions behave correctly before running on the full dataset.
+
+---
+
+## Cloud Deployment Approach (Stretch Goals)
+
+If this pipeline were deployed in a cloud environment (GCP or Azure), the architecture could include:
+
+1. **Ingestion Layer**  
+   - Store raw CSV files in cloud storage (e.g., Google Cloud Storage or Azure Blob Storage)
+
+2. **Processing & Transformation Layer**  
+   - Clean, merge, and transform data using Python scripts or dbt  
+   - Perform automated tests on the cleaned data  
+
+3. **Orchestration Layer**  
+   - Schedule and monitor pipeline execution using Airflow (GCP) or Azure Data Factory  
+
+4. **Analytics Layer**  
+   - Load cleaned data into a warehouse (e.g., BigQuery or Azure Synapse)  
+   - Aggregate results per year or build dashboards
