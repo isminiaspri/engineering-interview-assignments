@@ -39,7 +39,7 @@ This ensures that the pipeline functions behave correctly before running on the 
 
 ---
 
-## Cloud Deployment Approach (Stretch Goals)
+## Cloud Deployment Approach
 
 If this pipeline were deployed in a cloud environment (GCP or Azure), the architecture could include:
 
