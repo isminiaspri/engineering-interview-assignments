@@ -9,10 +9,9 @@ from pipeline import (
 
 
 def main():
-    races, results = load_data(r"C:\Users\Asus\Desktop\interviews\engineering-recruitment-assignments-main\data-engineering\datapipeline\source-data\races.csv", r"C:\Users\Asus\Desktop\interviews\engineering-recruitment-assignments-main\data-engineering\datapipeline\source-data\results.csv")
-    
-    races_df,results_df = clean_dfs(races, results)
 
+    races, results = load_data("data-engineering/datapipeline/source-data/races.csv","data-engineering/datapipeline/source-data/results.csv",)
+    races_df,results_df = clean_dfs(races, results)
     df = merge_data(races_df,results_df)
     df_final = create_final_df(df)
 
